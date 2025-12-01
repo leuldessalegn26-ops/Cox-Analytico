@@ -1,0 +1,24 @@
+body {
+    background-color: white;
+    color: black;
+}
+
+.primary-color {
+    color: purple;
+}
+
+.secondary-color {
+    color: black;
+}
+
+.accent-color {
+    background-color: purple;
+}
+
+.text-white {
+    color: white;
+}
+
+.bg-black {
+    background-color: black;
+}

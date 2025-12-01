@@ -1,0 +1,253 @@
+{% extends 'landing/base.html' %}
+{% load static %}
+
+{% block title %}
+{{ company_info.name|default:"Cox Analytico" }} - {{ company_info.motto|default:"Made to Measure" }}
+{% endblock %}
+
+{% block content %}
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="container">
+        <a href="#" class="logo">
+            {% if company_info.logo %}
+            <img src="{{ company_info.logo.url }}" alt="{{ company_info.name }}">
+            {% else %}
+            <div class="logo-placeholder">
+                <i class="fas fa-chart-pie"></i>
+                <span>Cox Analytico</span>
+            </div>
+            {% endif %}
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about" data-lang-en="About" data-lang-am="ስለ እኛ">About</a></li>
+            <li><a href="#services" data-lang-en="Services" data-lang-am="አገልግሎቶች">Services</a></li>
+            <li><a href="#projects" data-lang-en="Projects" data-lang-am="ፕሮጀክቶች">Projects</a></li>
+            <li><a href="#contact" data-lang-en="Contact" data-lang-am="ያግኙን">Contact</a></li>
+        </ul>
+        <div class="nav-controls">
+            <button id="lang-toggle" class="btn-icon" aria-label="Toggle Language">
+                <span class="lang-text">AM</span>
+            </button>
+            <button id="theme-toggle" class="btn-icon" aria-label="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="animate-up">{{ company_info.name|default:"Cox Analytico" }}</h1>
+            <p class="subtitle animate-up delay-1">{{ company_info.motto|default:"Made to Measure" }}</p>
+            <a href="#contact" class="btn btn-primary animate-up delay-2" data-lang-en="Get Started"
+                data-lang-am="ጀምር">Get Started</a>
+        </div>
+    </div>
+    <div class="hero-bg"></div>
+</header>
+
+<!-- About Section -->
+<section id="about" class="section">
+    <div class="container">
+        <h2 class="section-title" data-lang-en="About Us" data-lang-am="ስለ እኛ">About Us</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p class="lang-en">{{ company_info.about_description }}</p>
+                <p class="lang-am hidden">{{ company_info.about_description_am|default:company_info.about_description }}
+                </p>
+
+                <div class="mission-vision">
+                    <div class="mv-item">
+                        <h3 data-lang-en="Mission" data-lang-am="ተልዕኮ">Mission</h3>
+                        <p class="lang-en">{{ company_info.mission }}</p>
+                        <p class="lang-am hidden">{{ company_info.mission_am|default:company_info.mission }}</p>
+                    </div>
+                    <div class="mv-item">
+                        <h3 data-lang-en="Vision" data-lang-am="ራዕይ">Vision</h3>
+                        <p class="lang-en">{{ company_info.vision }}</p>
+                        <p class="lang-am hidden">{{ company_info.vision_am|default:company_info.vision }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="section bg-light">
+    <div class="container">
+        <h2 class="section-title" data-lang-en="Our Services" data-lang-am="አገልግሎቶቻችን">Our Services</h2>
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card">
+                <div class="icon">
+                    <i class="{{ service.icon }}"></i>
+                </div>
+                <h3 class="lang-en">{{ service.title }}</h3>
+                <h3 class="lang-am hidden">{{ service.title_am|default:service.title }}</h3>
+                <p class="lang-en">{{ service.description }}</p>
+                <p class="lang-am hidden">{{ service.description_am|default:service.description }}</p>
+            </div>
+            {% empty %}
+            <p>No services added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="section">
+    <div class="container">
+        <h2 class="section-title" data-lang-en="Projects" data-lang-am="ፕሮጀክቶች">Projects</h2>
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="project-card">
+                <div class="project-image">
+                    {% if project.image %}
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                    {% else %}
+                    <img src="https://placehold.co/600x400?text={{ project.title|urlencode }}"
+                        alt="{{ project.title }}">
+                    {% endif %}
+                    <div class="overlay">
+                        {% if project.case_study_link %}
+                        <a href="{{ project.case_study_link }}" class="btn btn-outline" target="_blank"
+                            data-lang-en="View Case Study" data-lang-am="ኬዝ ስተዲ ይመልከቱ">View Case Study</a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="lang-en">{{ project.title }}</h3>
+                    <h3 class="lang-am hidden">{{ project.title_am|default:project.title }}</h3>
+                    <p class="lang-en">{{ project.description }}</p>
+                    <p class="lang-am hidden">{{ project.description_am|default:project.description }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <p>No projects added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="section bg-light">
+    <div class="container">
+        <h2 class="section-title" data-lang-en="Testimonials" data-lang-am="ምስክርነቶች">Testimonials</h2>
+        <div class="testimonials-slider">
+            {% for testimonial in testimonials %}
+            <div class="testimonial-card">
+                <p class="feedback lang-en">"{{ testimonial.feedback }}"</p>
+                <p class="feedback lang-am hidden">"{{ testimonial.feedback_am|default:testimonial.feedback }}"</p>
+                <div class="client-info">
+                    {% if testimonial.client_image %}
+                    <img src="{{ testimonial.client_image.url }}" alt="{{ testimonial.client_name }}">
+                    {% else %}
+                    <div class="client-placeholder">{{ testimonial.client_name|first }}</div>
+                    {% endif %}
+                    <div>
+                        <h4>{{ testimonial.client_name }}</h4>
+                        <span>{{ testimonial.client_role }}</span>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No testimonials yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section id="team" class="section">
+    <div class="container">
+        <h2 class="section-title" data-lang-en="Our Team" data-lang-am="ቡድናችን">Our Team</h2>
+        <div class="team-grid">
+            {% for member in team_members %}
+            <div class="team-card">
+                <div class="team-image">
+                    {% if member.image %}
+                    <img src="{{ member.image.url }}" alt="{{ member.name }}">
+                    {% else %}
+                    <img src="https://placehold.co/150x150?text={{ member.name|slice:" :2"|upper }}"
+                        alt="{{ member.name }}">
+                    {% endif %}
+                </div>
+                <div class="team-info">
+                    <h3>{{ member.name }}</h3>
+                    <p class="role lang-en">{{ member.role }}</p>
+                    <p class="role lang-am hidden">{{ member.role_am|default:member.role }}</p>
+                    {% if member.linkedin_link %}
+                    <a href="{{ member.linkedin_link }}" target="_blank" class="social-link"><i
+                            class="fab fa-linkedin"></i></a>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p>No team members added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section bg-dark text-white">
+    <div class="container">
+        <h2 class="section-title" data-lang-en="Contact Us" data-lang-am="ያግኙን">Contact Us</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>{{ company_info.location }}</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <p>{{ company_info.phone }}</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>{{ company_info.email }}</p>
+                </div>
+                <div class="social-links">
+                    {% if company_info.facebook_link %}<a href="{{ company_info.facebook_link }}" target="_blank"><i
+                            class="fab fa-facebook"></i></a>{% endif %}
+                    {% if company_info.twitter_link %}<a href="{{ company_info.twitter_link }}" target="_blank"><i
+                            class="fab fa-twitter"></i></a>{% endif %}
+                    {% if company_info.linkedin_link %}<a href="{{ company_info.linkedin_link }}" target="_blank"><i
+                            class="fab fa-linkedin"></i></a>{% endif %}
+                    {% if company_info.instagram_link %}<a href="{{ company_info.instagram_link }}" target="_blank"><i
+                            class="fab fa-instagram"></i></a>{% endif %}
+                </div>
+            </div>
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" data-lang-en="Send Message" data-lang-am="መልእክት ይላኩ">Send
+                    Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; {% now "Y" %} {{ company_info.name|default:"Cox Analytico" }}. All rights reserved.</p>
+    </div>
+</footer>
+{% endblock %}
